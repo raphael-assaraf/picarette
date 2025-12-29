@@ -1,5 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
   // DOM Elements
+  const listBuilderScreen = document.getElementById('listBuilderScreen');
   const chatPanel = document.getElementById('chatPanel');
   const chatMessages = document.getElementById('chatMessages');
   const chatInput = document.getElementById('chatInput');
@@ -118,30 +119,28 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function openChat() {
     chatOpen = true;
-    chatPanel.classList.add('open');
-    mainContent.classList.add('chat-open');
+    listBuilderScreen.classList.add('open');
     createListBtn.classList.add('hidden');
     chatInput.focus();
   }
 
   function closeChatPanel() {
     chatOpen = false;
-    chatPanel.classList.remove('open');
-    mainContent.classList.remove('chat-open');
+    listBuilderScreen.classList.remove('open');
+    listBuilderScreen.classList.remove('has-preview');
     createListBtn.classList.remove('hidden');
 
     // Also close preview if open
     if (previewOpen) {
       previewOpen = false;
       listPreviewPanel.classList.remove('open');
-      mainContent.classList.remove('preview-open');
     }
   }
 
   function togglePreviewPanel() {
     previewOpen = !previewOpen;
     listPreviewPanel.classList.toggle('open', previewOpen);
-    mainContent.classList.toggle('preview-open', previewOpen);
+    listBuilderScreen.classList.toggle('has-preview', previewOpen);
   }
 
   function handleSendMessage() {

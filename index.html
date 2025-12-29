@@ -129,24 +129,26 @@
       </div>
     </aside>
 
-    <!-- Chat Panel -->
-    <div class="chat-panel" id="chatPanel">
-      <div class="chat-header">
-        <h3>Create List</h3>
-        <div class="chat-header-actions">
-          <button class="chat-toggle-btn" id="toggleListView" title="Toggle List Preview">
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-              <rect x="2" y="3" width="7" height="14" rx="1" stroke="currentColor" stroke-width="1.5"/>
-              <rect x="11" y="3" width="7" height="14" rx="1" stroke="currentColor" stroke-width="1.5"/>
-            </svg>
-          </button>
-          <button class="chat-close-btn" id="closeChat">
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-              <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-            </svg>
-          </button>
+    <!-- List Builder Screen (Chat + Preview) -->
+    <div class="list-builder-screen" id="listBuilderScreen">
+      <!-- Chat Panel -->
+      <div class="chat-panel" id="chatPanel">
+        <div class="chat-header">
+          <h3>Create List</h3>
+          <div class="chat-header-actions">
+            <button class="chat-toggle-btn" id="toggleListView" title="Toggle List Preview">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <rect x="2" y="3" width="7" height="14" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                <rect x="11" y="3" width="7" height="14" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+            </button>
+            <button class="chat-close-btn" id="closeChat">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </div>
         </div>
-      </div>
 
       <div class="chat-messages" id="chatMessages">
         <div class="chat-welcome">
@@ -172,19 +174,78 @@
         </div>
       </div>
 
-      <div class="chat-input-container">
-        <div class="chat-input-wrapper">
-          <textarea
-            class="chat-input"
-            id="chatInput"
-            placeholder="Describe the leads you're looking for..."
-            rows="1"
-          ></textarea>
-          <button class="chat-send-btn" id="sendMessage">
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-              <path d="M3 10L17 3L10 17L9 11L3 10Z" fill="currentColor"/>
+        <div class="chat-input-container">
+          <div class="chat-input-wrapper">
+            <textarea
+              class="chat-input"
+              id="chatInput"
+              placeholder="Describe the leads you're looking for..."
+              rows="1"
+            ></textarea>
+            <button class="chat-send-btn" id="sendMessage">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path d="M3 10L17 3L10 17L9 11L3 10Z" fill="currentColor"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- List Preview Panel -->
+      <div class="list-preview-panel" id="listPreviewPanel">
+        <div class="preview-header">
+          <h3>List Preview</h3>
+          <div class="preview-stats">
+            <span class="stat"><strong id="previewCount">0</strong> leads</span>
+          </div>
+        </div>
+        <div class="preview-actions">
+          <button class="btn btn-outline" id="saveDraftBtn">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M13 14H3V2H10L13 5V14Z" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M10 2V5H13" stroke="currentColor" stroke-width="1.5"/>
             </svg>
+            Save as Draft
           </button>
+          <button class="btn btn-primary" id="addToCampaignBtn">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            Add to Campaign
+          </button>
+        </div>
+        <div class="preview-filters">
+          <div class="filter-badge">
+            <span>Geography:</span>
+            <strong id="filterGeo">-</strong>
+          </div>
+          <div class="filter-badge">
+            <span>Industry:</span>
+            <strong id="filterIndustry">-</strong>
+          </div>
+          <div class="filter-badge">
+            <span>Company Size:</span>
+            <strong id="filterSize">-</strong>
+          </div>
+          <div class="filter-badge">
+            <span>Job Titles:</span>
+            <strong id="filterTitles">-</strong>
+          </div>
+        </div>
+        <div class="preview-table-container">
+          <table class="preview-table">
+            <thead>
+              <tr>
+                <th><input type="checkbox" id="selectAllPreview"></th>
+                <th>Name</th>
+                <th>Title</th>
+                <th>Company</th>
+              </tr>
+            </thead>
+            <tbody id="previewTableBody">
+              <!-- Preview leads will be inserted here -->
+            </tbody>
+          </table>
         </div>
       </div>
     </div>
@@ -269,64 +330,6 @@
         <span>Create List with AI</span>
       </button>
     </main>
-
-    <!-- List Preview Panel -->
-    <div class="list-preview-panel" id="listPreviewPanel">
-      <div class="preview-header">
-        <h3>List Preview</h3>
-        <div class="preview-stats">
-          <span class="stat"><strong id="previewCount">0</strong> leads</span>
-        </div>
-      </div>
-      <div class="preview-actions">
-        <button class="btn btn-outline" id="saveDraftBtn">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-            <path d="M13 14H3V2H10L13 5V14Z" stroke="currentColor" stroke-width="1.5"/>
-            <path d="M10 2V5H13" stroke="currentColor" stroke-width="1.5"/>
-          </svg>
-          Save as Draft
-        </button>
-        <button class="btn btn-primary" id="addToCampaignBtn">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-            <path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-          Add to Campaign
-        </button>
-      </div>
-      <div class="preview-filters">
-        <div class="filter-badge">
-          <span>Geography:</span>
-          <strong id="filterGeo">-</strong>
-        </div>
-        <div class="filter-badge">
-          <span>Industry:</span>
-          <strong id="filterIndustry">-</strong>
-        </div>
-        <div class="filter-badge">
-          <span>Company Size:</span>
-          <strong id="filterSize">-</strong>
-        </div>
-        <div class="filter-badge">
-          <span>Job Titles:</span>
-          <strong id="filterTitles">-</strong>
-        </div>
-      </div>
-      <div class="preview-table-container">
-        <table class="preview-table">
-          <thead>
-            <tr>
-              <th><input type="checkbox" id="selectAllPreview"></th>
-              <th>Name</th>
-              <th>Title</th>
-              <th>Company</th>
-            </tr>
-          </thead>
-          <tbody id="previewTableBody">
-            <!-- Preview leads will be inserted here -->
-          </tbody>
-        </table>
-      </div>
-    </div>
   </div>
 
   <!-- Toast Notification -->
