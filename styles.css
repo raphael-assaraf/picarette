@@ -279,26 +279,29 @@ body {
 
 .quick-prompts {
   display: flex;
-  flex-direction: column;
-  gap: 8px;
-  width: 100%;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  max-width: 600px;
 }
 
 .quick-prompt {
-  background: var(--bg-secondary);
+  background: var(--bg-primary);
   border: 1px solid var(--border-color);
-  padding: 12px 16px;
-  border-radius: 8px;
+  padding: 10px 18px;
+  border-radius: 20px;
   font-size: 13px;
   color: var(--text-primary);
   cursor: pointer;
-  text-align: left;
+  text-align: center;
   transition: all 0.15s ease;
+  white-space: nowrap;
 }
 
 .quick-prompt:hover {
   background: var(--bg-hover);
   border-color: var(--primary-color);
+  color: var(--primary-color);
 }
 
 /* Chat Messages */
@@ -468,12 +471,12 @@ body {
 
 .chat-input-wrapper {
   display: flex;
-  align-items: flex-end;
-  gap: 8px;
+  align-items: center;
+  gap: 12px;
   background: var(--bg-secondary);
   border: 1px solid var(--border-color);
-  border-radius: 12px;
-  padding: 8px 12px;
+  border-radius: 24px;
+  padding: 12px 16px;
 }
 
 .chat-input {
@@ -485,7 +488,9 @@ body {
   resize: none;
   max-height: 120px;
   outline: none;
-  line-height: 1.5;
+  line-height: 1.4;
+  margin: 0;
+  padding: 0;
 }
 
 .chat-input::placeholder {
