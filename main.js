@@ -2,53 +2,52 @@ document.addEventListener('DOMContentLoaded', () => {
   // DOM Elements
   const navItems = document.querySelectorAll('.nav-item[data-page]');
   const pageContents = document.querySelectorAll('.page-content');
-  const editPanel = document.getElementById('editPanel');
-  const editListBtn = document.getElementById('editListBtn');
-  const closeEditPanel = document.getElementById('closeEditPanel');
-  const leadsTableBody = document.getElementById('leadsTableBody');
-  const criteriaTableBody = document.getElementById('criteriaTableBody');
   const agentInput = document.getElementById('agentInput');
   const agentSendBtn = document.getElementById('agentSendBtn');
   const quickActionCards = document.querySelectorAll('.quick-action-card');
-  const toast = document.getElementById('toast');
+  const criteriaTableBody = document.getElementById('criteriaTableBody');
+  const chatPromptDisplay = document.getElementById('chatPromptDisplay');
+  const searchTitle = document.getElementById('searchTitle');
+  const saveLeadsBtn = document.getElementById('saveLeadsBtn');
   const filterSectionHeaders = document.querySelectorAll('.filter-section-header');
+  const toast = document.getElementById('toast');
 
   // Company data with logos
   const companies = {
-    'Google': { logo: 'G', color: 'logo-google', domain: 'google.com' },
-    'Loom': { logo: 'L', color: 'logo-loom', domain: 'loom.com' },
-    'Adobe': { logo: 'A', color: 'logo-adobe', domain: 'adobe.com' },
-    'Amazon': { logo: 'a', color: 'logo-amazon', domain: 'amazon.com' },
-    'Microsoft': { logo: 'M', color: 'logo-microsoft', domain: 'microsoft.com' },
-    'Shopify': { logo: 'S', color: 'logo-shopify', domain: 'shopify.com' },
-    'HubSpot': { logo: 'H', color: 'logo-hubspot', domain: 'hubspot.com' },
-    'Tesla': { logo: 'T', color: 'logo-tesla', domain: 'tesla.com' },
-    'Slack': { logo: 'S', color: 'logo-slack', domain: 'slack.com' },
+    'Google': { logo: 'G', color: 'logo-google' },
+    'Loom': { logo: 'L', color: 'logo-loom' },
+    'Adobe': { logo: 'A', color: 'logo-adobe' },
+    'Amazon': { logo: 'a', color: 'logo-amazon' },
+    'Microsoft': { logo: 'M', color: 'logo-microsoft' },
+    'Shopify': { logo: 'S', color: 'logo-shopify' },
+    'HubSpot': { logo: 'H', color: 'logo-hubspot' },
+    'Tesla': { logo: 'T', color: 'logo-tesla' },
+    'Slack': { logo: 'S', color: 'logo-slack' },
   };
 
-  // Sample leads data matching the screenshot
+  // Sample leads data
   const sampleLeads = [
-    { name: 'Alice Johnson', title: 'Sales Director', company: 'Google', domain: 'apple.com', industry: 'Software', size: 27, location: 'Paris' },
-    { name: 'Justin Braun', title: 'Chief Sales Officer', company: 'Loom', domain: 'microsoft.com', industry: 'Software', size: 15, location: 'Marseille' },
-    { name: 'Rosemarie Jerde', title: 'Regional Sales Manager', company: 'Adobe', domain: 'amazon.com', industry: 'Software', size: 34, location: 'Lyon' },
-    { name: 'Josh King', title: 'Account Executive', company: 'Amazon', domain: 'facebook.com', industry: 'Software', size: 22, location: 'Toulouse' },
-    { name: 'Jeanne Beer', title: 'Sales Operations Manager', company: 'Microsoft', domain: 'twitter.com', industry: 'Software', size: 31, location: 'Nice' },
-    { name: 'Joseph Keebler', title: 'Business Development Manager', company: 'Shopify', domain: 'linkedin.com', industry: 'Software', size: 19, location: 'Nantes' },
-    { name: 'Sheryl Block', title: 'Sales Enablement Specialist', company: 'HubSpot', domain: 'netflix.com', industry: 'Software', size: 28, location: 'Strasbourg' },
-    { name: 'Lorenzo Becker', title: 'Inside Sales Representative', company: 'Tesla', domain: 'salesforce.com', industry: 'Software', size: 12, location: 'Montpellier' },
-    { name: 'Dale Bruen', title: 'Commercial Sales Executive', company: 'Slack', domain: 'adobe.com', industry: 'Software', size: 36, location: 'Bordeaux' },
-    { name: 'Natalie Chang', title: 'Sales Training Manager', company: 'Google', domain: 'shopify.com', industry: 'Software', size: 25, location: 'Lille' },
-    { name: 'Marcus Lawrence', title: 'Technical Sales Engineer', company: 'Loom', domain: 'uber.com', industry: 'Software', size: 14, location: 'Rennes' },
-    { name: 'Clara Rodriguez', title: 'Sales Analyst', company: 'Adobe', domain: 'airbnb.com', industry: 'Software', size: 30, location: 'Reims' },
-    { name: 'Ethan Wang', title: 'Field Sales Manager', company: 'Amazon', domain: 'zoom.us', industry: 'Software', size: 18, location: 'Saint-Etienne' },
-    { name: 'Samantha Lee', title: 'Channel Sales Manager', company: 'Microsoft', domain: 'slack.com', industry: 'Software', size: 33, location: 'Toulon' },
-    { name: 'Harold Finch', title: 'Sales Strategy Consultant', company: 'Shopify', domain: 'pinterest.com', industry: 'Software', size: 20, location: 'Grenoble' },
-    { name: 'Victoria Wells', title: 'Lead Generation Specialist', company: 'HubSpot', domain: 'github.com', industry: 'Software', size: 11, location: 'Dijon' },
-    { name: 'Brandon Scott', title: 'Sales Account Manager', company: 'Tesla', domain: 'spotify.com', industry: 'Software', size: 29, location: 'Nimes' },
-    { name: 'Olivia Ortiz', title: 'Sales Coach', company: 'Slack', domain: 'dropbox.com', industry: 'Software', size: 40, location: 'Aix-en-Provence' },
+    { name: 'Alice Johnson', title: 'Sales Director', company: 'Google' },
+    { name: 'Justin Braun', title: 'Chief Sales Officer', company: 'Loom' },
+    { name: 'Rosemarie Jerde', title: 'Regional Sales Manager', company: 'Adobe' },
+    { name: 'Josh King', title: 'Account Executive', company: 'Amazon' },
+    { name: 'Jeanne Beer', title: 'Sales Operations Manager', company: 'Microsoft' },
+    { name: 'Joseph Keebler', title: 'Business Development Manager', company: 'Shopify' },
+    { name: 'Sheryl Block', title: 'Sales Enablement Specialist', company: 'HubSpot' },
+    { name: 'Lorenzo Becker', title: 'Inside Sales Representative', company: 'Tesla' },
+    { name: 'Dale Bruen', title: 'Commercial Sales Executive', company: 'Slack' },
+    { name: 'Natalie Chang', title: 'Sales Training Manager', company: 'Google' },
+    { name: 'Marcus Lawrence', title: 'Technical Sales Engineer', company: 'Loom' },
+    { name: 'Clara Rodriguez', title: 'Sales Analyst', company: 'Adobe' },
+    { name: 'Ethan Wang', title: 'Field Sales Manager', company: 'Amazon' },
+    { name: 'Samantha Lee', title: 'Channel Sales Manager', company: 'Microsoft' },
+    { name: 'Harold Finch', title: 'Sales Strategy Consultant', company: 'Shopify' },
+    { name: 'Victoria Wells', title: 'Lead Generation Specialist', company: 'HubSpot' },
+    { name: 'Brandon Scott', title: 'Sales Account Manager', company: 'Tesla' },
+    { name: 'Olivia Ortiz', title: 'Sales Coach', company: 'Slack' },
   ];
 
-  // Criteria status for each lead (match, no-match, enriching)
+  // Criteria status for each lead
   const criteriaStatuses = [
     { salesLeader: 'match', aiSector: 'match', basedInParis: 'match', promotedRecently: 'match' },
     { salesLeader: 'match', aiSector: 'enriching', basedInParis: 'match', promotedRecently: 'match' },
@@ -71,7 +70,6 @@ document.addEventListener('DOMContentLoaded', () => {
   ];
 
   // Initialize
-  populateLeadsTable();
   populateCriteriaTable();
 
   // Navigation event listeners
@@ -80,28 +78,6 @@ document.addEventListener('DOMContentLoaded', () => {
       e.preventDefault();
       const page = item.dataset.page;
       navigateToPage(page);
-    });
-  });
-
-  // Edit panel events
-  if (editListBtn) {
-    editListBtn.addEventListener('click', () => {
-      editPanel.classList.add('open');
-    });
-  }
-
-  if (closeEditPanel) {
-    closeEditPanel.addEventListener('click', () => {
-      editPanel.classList.remove('open');
-    });
-  }
-
-  // Filter section toggle
-  filterSectionHeaders.forEach(header => {
-    header.addEventListener('click', () => {
-      header.classList.toggle('collapsed');
-      const content = header.nextElementSibling;
-      content.classList.toggle('open');
     });
   });
 
@@ -115,20 +91,70 @@ document.addEventListener('DOMContentLoaded', () => {
     agentInput.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' && !e.shiftKey) {
         e.preventDefault();
-        handleAgentSubmit();
+        handleSearch(agentInput.value.trim());
       }
     });
   }
 
   if (agentSendBtn) {
-    agentSendBtn.addEventListener('click', handleAgentSubmit);
+    agentSendBtn.addEventListener('click', () => {
+      handleSearch(agentInput.value.trim());
+    });
   }
 
-  // Quick action cards
+  // Quick action cards - clicking fills the input and triggers search
   quickActionCards.forEach(card => {
     card.addEventListener('click', () => {
-      const action = card.dataset.action;
-      handleQuickAction(action);
+      const prompt = card.dataset.prompt;
+      if (prompt && agentInput) {
+        // Fill the input with the prompt
+        agentInput.value = prompt;
+        agentInput.style.height = 'auto';
+        agentInput.style.height = Math.min(agentInput.scrollHeight, 120) + 'px';
+
+        // Trigger the search after a brief moment
+        setTimeout(() => {
+          handleSearch(prompt);
+        }, 300);
+      }
+    });
+  });
+
+  // Filter section toggle
+  filterSectionHeaders.forEach(header => {
+    header.addEventListener('click', () => {
+      header.classList.toggle('collapsed');
+      const content = header.nextElementSibling;
+      content.classList.toggle('open');
+    });
+  });
+
+  // Save leads button
+  if (saveLeadsBtn) {
+    saveLeadsBtn.addEventListener('click', () => {
+      showToast('List saved successfully!');
+      // Navigate to lists page after saving
+      setTimeout(() => {
+        navigateToPage('lists');
+      }, 1000);
+    });
+  }
+
+  // Handle limit buttons
+  const limitBtns = document.querySelectorAll('.limit-btn');
+  limitBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      limitBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+
+  // Handle pagination
+  const paginationPages = document.querySelectorAll('.pagination-page');
+  paginationPages.forEach(page => {
+    page.addEventListener('click', () => {
+      paginationPages.forEach(p => p.classList.remove('active'));
+      page.classList.add('active');
     });
   });
 
@@ -144,55 +170,82 @@ document.addEventListener('DOMContentLoaded', () => {
       content.classList.remove('active');
     });
 
-    const targetPage = document.getElementById(`page${capitalizeFirst(page)}`);
+    // Map page names to element IDs
+    const pageMap = {
+      'agent': 'pageAgent',
+      'search': 'pageSearch',
+      'lists': 'pageLists',
+      'leads': 'pageLeads'
+    };
+
+    const targetId = pageMap[page] || `page${capitalizeFirst(page)}`;
+    const targetPage = document.getElementById(targetId);
     if (targetPage) {
       targetPage.classList.add('active');
     }
-
-    // Close edit panel when navigating
-    editPanel.classList.remove('open');
   }
 
   function capitalizeFirst(str) {
     return str.charAt(0).toUpperCase() + str.slice(1);
   }
 
-  function populateLeadsTable() {
-    if (!leadsTableBody) return;
+  function handleSearch(prompt) {
+    if (!prompt) return;
 
-    leadsTableBody.innerHTML = sampleLeads.map((lead, index) => {
-      const company = companies[lead.company] || { logo: lead.company.charAt(0), color: '', domain: lead.domain };
+    // Update the search title and prompt display
+    if (searchTitle) {
+      searchTitle.textContent = generateSearchTitle(prompt);
+    }
+    if (chatPromptDisplay) {
+      chatPromptDisplay.innerHTML = `<p>${prompt}</p>`;
+    }
 
-      return `
-        <tr>
-          <td><input type="checkbox" ${index < 4 ? 'checked' : ''}></td>
-          <td>
-            <div class="lead-cell">
-              <div class="lead-icon">in</div>
-              <span class="lead-name">${lead.name}</span>
-            </div>
-          </td>
-          <td>${lead.title}</td>
-          <td>
-            <div class="company-cell">
-              <div class="company-logo-placeholder ${company.color}">${company.logo}</div>
-              <span class="company-name">${lead.company}</span>
-            </div>
-          </td>
-          <td class="domain-text">${lead.domain}</td>
-          <td>${lead.industry}</td>
-          <td>${lead.size}</td>
-          <td>${lead.location}</td>
-        </tr>
-      `;
-    }).join('');
+    // Clear the input
+    if (agentInput) {
+      agentInput.value = '';
+      agentInput.style.height = 'auto';
+    }
+
+    // Navigate to search results page
+    navigateToPage('search');
+
+    // Update the results count with animation
+    const resultCount = document.getElementById('resultCount');
+    if (resultCount) {
+      animateNumber(resultCount, 2365);
+    }
+  }
+
+  function generateSearchTitle(prompt) {
+    // Generate a title based on the prompt
+    if (prompt.toLowerCase().includes('paris') && prompt.toLowerCase().includes('ai')) {
+      return 'Companies (<40 employees) based in Paris, AI, recently funded.';
+    } else if (prompt.toLowerCase().includes('fintech')) {
+      return 'Fintech companies with recent funding events.';
+    } else if (prompt.toLowerCase().includes('saas')) {
+      return 'B2B SaaS decision makers in target market.';
+    }
+    return prompt.substring(0, 60) + (prompt.length > 60 ? '...' : '');
+  }
+
+  function animateNumber(element, target) {
+    let current = 0;
+    const increment = Math.ceil(target / 30);
+    const timer = setInterval(() => {
+      current += increment;
+      if (current >= target) {
+        current = target;
+        clearInterval(timer);
+      }
+      element.textContent = current.toLocaleString();
+    }, 30);
   }
 
   function populateCriteriaTable() {
     if (!criteriaTableBody) return;
 
     criteriaTableBody.innerHTML = sampleLeads.map((lead, index) => {
-      const company = companies[lead.company] || { logo: lead.company.charAt(0), color: '', domain: lead.domain };
+      const company = companies[lead.company] || { logo: lead.company.charAt(0), color: '' };
       const status = criteriaStatuses[index] || criteriaStatuses[0];
 
       return `
@@ -248,36 +301,6 @@ document.addEventListener('DOMContentLoaded', () => {
     return text.substring(0, maxLength) + '...';
   }
 
-  function handleAgentSubmit() {
-    const message = agentInput.value.trim();
-    if (!message) return;
-
-    // Navigate to lists page to show search results
-    navigateToPage('lists');
-    showToast('Searching for leads...');
-
-    agentInput.value = '';
-    agentInput.style.height = 'auto';
-  }
-
-  function handleQuickAction(action) {
-    switch (action) {
-      case 'new-search':
-        agentInput.focus();
-        agentInput.placeholder = 'Describe the leads you\'re looking for...';
-        break;
-      case 'monitor-signal':
-        showToast('Signal monitoring coming soon');
-        break;
-      case 'suggest-idea':
-        showToast('AI suggestions coming soon');
-        break;
-      case 'generate-sequence':
-        showToast('Sequence generation coming soon');
-        break;
-    }
-  }
-
   function showToast(message) {
     const toastMessage = toast.querySelector('.toast-message');
     toastMessage.textContent = message;
@@ -288,24 +311,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 3000);
   }
 
-  // Handle limit buttons
-  const limitBtns = document.querySelectorAll('.limit-btn');
-  limitBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      limitBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-    });
-  });
-
-  // Handle pagination
-  const paginationPages = document.querySelectorAll('.pagination-page');
-  paginationPages.forEach(page => {
-    page.addEventListener('click', () => {
-      paginationPages.forEach(p => p.classList.remove('active'));
-      page.classList.add('active');
-    });
-  });
-
-  // Expose navigation function globally for quick testing
+  // Expose navigation function globally
   window.navigateToPage = navigateToPage;
 });

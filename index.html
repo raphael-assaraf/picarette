@@ -127,7 +127,7 @@
 
     <!-- Main Content Area -->
     <main class="main-content">
-      <!-- Agent Page -->
+      <!-- Agent Welcome Page -->
       <div class="page-content page-agent active" id="pageAgent">
         <div class="agent-welcome">
           <div class="agent-logo">
@@ -146,7 +146,7 @@
           </div>
 
           <div class="quick-actions">
-            <div class="quick-action-card" data-action="new-search">
+            <div class="quick-action-card" data-action="new-search" data-prompt="I want to create a list of small companies in Paris, in the AI sector, with less than 40 employees, which raised recently.">
               <div class="quick-action-icon quick-action-icon-blue">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
                   <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
@@ -156,7 +156,7 @@
               <h3>New search</h3>
               <p>Look for people or companies and compile a list to focus on.</p>
             </div>
-            <div class="quick-action-card" data-action="monitor-signal">
+            <div class="quick-action-card" data-action="monitor-signal" data-prompt="Monitor companies that recently raised funding in the fintech space.">
               <div class="quick-action-icon quick-action-icon-teal">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
                   <path d="M4 12a8 8 0 018-8M4 12a8 8 0 008 8M4 12H2m10-10v2m0 16v2m10-10h-2M8 12a4 4 0 014-4M8 12a4 4 0 004 4M8 12H6m6-6v2m0 8v2m6-6h-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
@@ -165,7 +165,7 @@
               <h3>Monitor a signal</h3>
               <p>Monitor specific events involving a select group of people or companies.</p>
             </div>
-            <div class="quick-action-card" data-action="suggest-idea">
+            <div class="quick-action-card" data-action="suggest-idea" data-prompt="Suggest new search ideas based on my recent activity and ICP.">
               <div class="quick-action-icon quick-action-icon-orange">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
                   <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
@@ -175,7 +175,7 @@
               <h3>Suggest an idea</h3>
               <p>Let Topo analyzes your context to recommend relevant new searches.</p>
             </div>
-            <div class="quick-action-card" data-action="generate-sequence">
+            <div class="quick-action-card" data-action="generate-sequence" data-prompt="Generate a cold outreach sequence for B2B SaaS decision makers.">
               <div class="quick-action-icon quick-action-icon-green">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
                   <path d="M4 12a8 8 0 018-8M4 12a8 8 0 008 8M4 12H2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
@@ -189,143 +189,211 @@
         </div>
       </div>
 
-      <!-- Lists Page -->
-      <div class="page-content page-lists" id="pageLists">
-        <div class="page-header">
-          <a href="#" class="back-link" data-back="lists-index">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-              <path d="M10 12L6 8l4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-            </svg>
-            Back to Lists
-          </a>
-        </div>
-
-        <div class="list-header">
-          <h1 class="list-title" id="listTitle">Companies (&lt;40 employees) based in Paris, AI, recently funded.</h1>
-          <div class="list-meta">
-            <span class="meta-item">
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                <rect x="2" y="3" width="10" height="8" rx="1" stroke="currentColor" stroke-width="1.2"/>
-                <path d="M2 5h10" stroke="currentColor" stroke-width="1.2"/>
-                <path d="M5 2v2M9 2v2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
-              </svg>
-              Created: 18/01/2025
-            </span>
-            <span class="meta-item">
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                <circle cx="7" cy="5" r="3" stroke="currentColor" stroke-width="1.2"/>
-                <path d="M2 13c0-2.5 2.5-4 5-4s5 1.5 5 4" stroke="currentColor" stroke-width="1.2"/>
-              </svg>
-              Created by: Robin Phillibert
-            </span>
-            <span class="meta-item">
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                <circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.2"/>
-                <circle cx="7" cy="7" r="2" fill="currentColor"/>
-              </svg>
-              22 leads
-            </span>
-            <span class="meta-item">
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                <rect x="2" y="3" width="10" height="8" rx="1" stroke="currentColor" stroke-width="1.2"/>
-                <path d="M2 5h10" stroke="currentColor" stroke-width="1.2"/>
-                <path d="M5 2v2M9 2v2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
-              </svg>
-              Last update: 19/01/2025
-            </span>
-          </div>
-        </div>
-
-        <div class="list-actions-bar">
-          <div class="search-box">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-              <circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.5"/>
-              <path d="M11 11l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-            </svg>
-            <input type="text" placeholder="Search any field..." class="search-input" id="listSearchInput">
-          </div>
-          <div class="list-actions-right">
-            <label class="toggle-switch">
-              <input type="checkbox" id="monitorToggle" checked>
-              <span class="toggle-slider"></span>
-              <span class="toggle-label">Monitor new leads</span>
-            </label>
-            <button class="btn btn-outline">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                <rect x="2" y="3" width="12" height="10" rx="1" stroke="currentColor" stroke-width="1.5"/>
-                <path d="M2 5h12" stroke="currentColor" stroke-width="1.5"/>
-                <path d="M5 2v2M11 2v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-              </svg>
-              Dates
-            </button>
-            <button class="btn btn-outline" id="editListBtn">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                <path d="M11 2l3 3-8 8H3v-3l8-8z" stroke="currentColor" stroke-width="1.5"/>
-              </svg>
-              Edit list
-            </button>
-            <button class="btn btn-primary">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                <path d="M8 3v10M3 8l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-              Export
-            </button>
-          </div>
-        </div>
-
-        <div class="leads-table-container">
-          <table class="leads-table">
-            <thead>
-              <tr>
-                <th class="th-checkbox"><input type="checkbox" id="selectAllLeads"></th>
-                <th>Name</th>
-                <th>Job title</th>
-                <th>Company</th>
-                <th>Company</th>
-                <th>Industry</th>
-                <th>Size</th>
-                <th>Location</th>
-              </tr>
-            </thead>
-            <tbody id="leadsTableBody">
-              <!-- Leads will be inserted here -->
-            </tbody>
-          </table>
-        </div>
-
-        <div class="table-footer">
-          <div class="results-per-page">
-            <span>Results per page</span>
-            <select id="resultsPerPage">
-              <option value="25">25</option>
-              <option value="50" selected>50</option>
-              <option value="100">100</option>
-            </select>
-          </div>
-          <div class="pagination">
-            <button class="pagination-btn" disabled>
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                <path d="M10 12L6 8l4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-              </svg>
-              Previous
-            </button>
-            <div class="pagination-pages">
-              <button class="pagination-page active">1</button>
-              <button class="pagination-page">2</button>
-              <button class="pagination-page">3</button>
-              <span class="pagination-ellipsis">...</span>
+      <!-- Search Results Page (Criteria view + Chat) -->
+      <div class="page-content page-search" id="pageSearch">
+        <div class="search-layout">
+          <!-- Left: Criteria Table -->
+          <div class="search-results-panel">
+            <div class="search-results-header">
+              <h2 id="searchTitle">Companies (&lt;40 employees) based in Paris, AI, recently funded.</h2>
+              <div class="search-meta">
+                <span class="meta-badge"><strong id="resultCount">2,365</strong> results match your criteria</span>
+              </div>
             </div>
-            <button class="pagination-btn">
-              Next
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                <path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-              </svg>
-            </button>
+
+            <div class="criteria-table-wrapper">
+              <table class="criteria-table">
+                <thead>
+                  <tr>
+                    <th class="th-checkbox"><input type="checkbox" id="selectAllCriteria"></th>
+                    <th>Name</th>
+                    <th>Job title</th>
+                    <th>Company</th>
+                    <th class="th-criteria"><span class="criteria-header criteria-red">Sales leader</span></th>
+                    <th class="th-criteria"><span class="criteria-header criteria-orange">AI Sector</span></th>
+                    <th class="th-criteria"><span class="criteria-header criteria-yellow">Based in Paris</span></th>
+                    <th class="th-criteria"><span class="criteria-header criteria-green">Promoted rec...</span></th>
+                  </tr>
+                </thead>
+                <tbody id="criteriaTableBody">
+                  <!-- Criteria rows will be inserted here -->
+                </tbody>
+              </table>
+            </div>
+
+            <div class="search-results-footer">
+              <div class="results-per-page">
+                <span>Results per page</span>
+                <select id="resultsPerPage">
+                  <option value="25">25</option>
+                  <option value="50" selected>50</option>
+                  <option value="100">100</option>
+                </select>
+              </div>
+              <div class="pagination">
+                <button class="pagination-btn" disabled>
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M10 12L6 8l4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                  Previous
+                </button>
+                <div class="pagination-pages">
+                  <button class="pagination-page active">1</button>
+                  <button class="pagination-page">2</button>
+                  <button class="pagination-page">3</button>
+                  <span class="pagination-ellipsis">...</span>
+                </div>
+                <button class="pagination-btn">
+                  Next
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Chat Refinement Panel -->
+          <div class="chat-refinement-panel">
+            <div class="chat-panel-header">
+              <div class="chat-prompt-display" id="chatPromptDisplay">
+                <p>I want to create a list of small companies in Paris, in the AI sector, with less than 40 employees, which raised recently.</p>
+              </div>
+            </div>
+
+            <div class="chat-filters">
+              <div class="chat-toggle-row">
+                <span>Target audience</span>
+                <label class="toggle-switch small">
+                  <input type="checkbox" checked>
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+
+              <div class="filter-section">
+                <button class="filter-section-header" data-section="geography">
+                  <span>Geography</span>
+                  <svg class="filter-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                </button>
+                <div class="filter-section-content open">
+                  <div class="filter-tags">
+                    <span class="filter-tag">Asia-Pacific (APAC) <button class="tag-remove">&times;</button></span>
+                    <span class="filter-tag">United States <button class="tag-remove">&times;</button></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="filter-section">
+                <button class="filter-section-header" data-section="job-titles">
+                  <span>Job titles</span>
+                  <svg class="filter-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M4 10l4-4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                </button>
+                <div class="filter-section-content open">
+                  <div class="filter-tags">
+                    <span class="filter-tag">VP/Director - Sales <button class="tag-remove">&times;</button></span>
+                    <span class="filter-tag">VP/Director - Marketing <button class="tag-remove">&times;</button></span>
+                    <span class="filter-tag">Manager - Sales Development/Business Development <button class="tag-remove">&times;</button></span>
+                    <button class="filter-add-btn">Add +</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="filter-section">
+                <button class="filter-section-header collapsed" data-section="company-size">
+                  <span>Company size</span>
+                  <svg class="filter-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M4 10l4-4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                </button>
+                <div class="filter-section-content"></div>
+              </div>
+
+              <div class="filter-section">
+                <button class="filter-section-header collapsed" data-section="industry">
+                  <span>Industry</span>
+                  <svg class="filter-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M4 10l4-4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                </button>
+                <div class="filter-section-content"></div>
+              </div>
+
+              <div class="criteria-section">
+                <div class="criteria-section-header">Criteria</div>
+                <div class="criteria-list">
+                  <div class="criteria-item">
+                    <span class="criteria-bar criteria-bar-red"></span>
+                    <span>Companies based in Paris (France)</span>
+                    <button class="criteria-remove">&times;</button>
+                  </div>
+                  <div class="criteria-item">
+                    <span class="criteria-bar criteria-bar-orange"></span>
+                    <span>Companies under 40 employees</span>
+                    <button class="criteria-remove">&times;</button>
+                  </div>
+                  <div class="criteria-item">
+                    <span class="criteria-bar criteria-bar-yellow"></span>
+                    <span>Companies in the AI sector</span>
+                    <button class="criteria-remove">&times;</button>
+                  </div>
+                  <div class="criteria-item">
+                    <span class="criteria-bar criteria-bar-green"></span>
+                    <span>Companies which raised recently</span>
+                    <button class="criteria-remove">&times;</button>
+                  </div>
+                  <button class="criteria-add-btn">+ Criteria</button>
+                </div>
+              </div>
+
+              <button class="btn btn-outline update-btn">Update</button>
+            </div>
+
+            <div class="chat-panel-footer">
+              <div class="results-limit">
+                <button class="limit-btn">25</button>
+                <button class="limit-btn active">50</button>
+                <button class="limit-btn">100</button>
+                <button class="limit-btn">All</button>
+                <button class="limit-btn">Custom</button>
+              </div>
+              <button class="btn btn-primary save-leads-btn" id="saveLeadsBtn">
+                Save fully matched leads (9)
+              </button>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- Leads Page (placeholder) -->
+      <!-- Saved Lists Page -->
+      <div class="page-content page-lists" id="pageLists">
+        <div class="page-header">
+          <h1>Your Lists</h1>
+          <p>Manage your saved lead lists.</p>
+        </div>
+
+        <div class="lists-grid">
+          <div class="list-card" data-list="paris-ai">
+            <div class="list-card-header">
+              <h3>Companies (&lt;40 employees) based in Paris, AI, recently funded.</h3>
+              <span class="list-count">22 leads</span>
+            </div>
+            <div class="list-card-meta">
+              <span>Created: 18/01/2025</span>
+              <span>By: Robin Phillibert</span>
+            </div>
+            <div class="list-card-actions">
+              <button class="btn btn-outline btn-sm">View</button>
+              <button class="btn btn-outline btn-sm">Export</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Leads Page -->
       <div class="page-content page-leads" id="pageLeads">
         <div class="page-placeholder">
           <h2>Leads</h2>
@@ -333,153 +401,6 @@
         </div>
       </div>
     </main>
-
-    <!-- List Edit Panel (Right Sidebar) -->
-    <aside class="edit-panel" id="editPanel">
-      <div class="edit-panel-header">
-        <h3 id="editPanelTitle">Companies (&lt;40 employees) based in Paris, AI, recently funded.</h3>
-        <button class="edit-panel-close" id="closeEditPanel">
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-            <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-          </svg>
-        </button>
-      </div>
-
-      <div class="edit-panel-content">
-        <div class="criteria-table-wrapper">
-          <table class="criteria-table">
-            <thead>
-              <tr>
-                <th class="th-checkbox"><input type="checkbox" id="selectAllCriteria"></th>
-                <th>Name</th>
-                <th>Job title</th>
-                <th>Company</th>
-                <th class="th-criteria"><span class="criteria-header criteria-red">Sales leader</span></th>
-                <th class="th-criteria"><span class="criteria-header criteria-orange">AI Sector</span></th>
-                <th class="th-criteria"><span class="criteria-header criteria-yellow">Based in Paris</span></th>
-                <th class="th-criteria"><span class="criteria-header criteria-green">Promoted rec...</span></th>
-              </tr>
-            </thead>
-            <tbody id="criteriaTableBody">
-              <!-- Criteria rows will be inserted here -->
-            </tbody>
-          </table>
-        </div>
-
-        <div class="edit-sidebar">
-          <div class="edit-prompt">
-            <p>I want to create a list of small companies in Paris, in the AI sector, with less than 40 employees, which raised recently.</p>
-          </div>
-
-          <div class="edit-toggle-row">
-            <span>Target audience</span>
-            <label class="toggle-switch small">
-              <input type="checkbox" checked>
-              <span class="toggle-slider"></span>
-            </label>
-          </div>
-
-          <div class="filter-section">
-            <button class="filter-section-header" data-section="geography">
-              <span>Geography</span>
-              <svg class="filter-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-              </svg>
-            </button>
-            <div class="filter-section-content open">
-              <div class="filter-tags">
-                <span class="filter-tag">Asia-Pacific (APAC) <button class="tag-remove">&times;</button></span>
-                <span class="filter-tag">United States <button class="tag-remove">&times;</button></span>
-              </div>
-            </div>
-          </div>
-
-          <div class="filter-section">
-            <button class="filter-section-header" data-section="job-titles">
-              <span>Job titles</span>
-              <svg class="filter-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                <path d="M4 10l4-4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-              </svg>
-            </button>
-            <div class="filter-section-content open">
-              <div class="filter-tags">
-                <span class="filter-tag">VP/Director - Sales <button class="tag-remove">&times;</button></span>
-                <span class="filter-tag">VP/Director - Marketing <button class="tag-remove">&times;</button></span>
-                <span class="filter-tag">Manager - Sales Development/Business Development <button class="tag-remove">&times;</button></span>
-                <button class="filter-add-btn">Add +</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="filter-section">
-            <button class="filter-section-header collapsed" data-section="company-size">
-              <span>Company size</span>
-              <svg class="filter-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                <path d="M4 10l4-4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-              </svg>
-            </button>
-            <div class="filter-section-content">
-            </div>
-          </div>
-
-          <div class="filter-section">
-            <button class="filter-section-header collapsed" data-section="industry">
-              <span>Industry</span>
-              <svg class="filter-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                <path d="M4 10l4-4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-              </svg>
-            </button>
-            <div class="filter-section-content">
-            </div>
-          </div>
-
-          <div class="criteria-section">
-            <div class="criteria-section-header">Criteria</div>
-            <div class="criteria-list">
-              <div class="criteria-item">
-                <span class="criteria-bar criteria-bar-red"></span>
-                <span>Companies based in Paris (France)</span>
-                <button class="criteria-remove">&times;</button>
-              </div>
-              <div class="criteria-item">
-                <span class="criteria-bar criteria-bar-orange"></span>
-                <span>Companies under 40 employees</span>
-                <button class="criteria-remove">&times;</button>
-              </div>
-              <div class="criteria-item">
-                <span class="criteria-bar criteria-bar-yellow"></span>
-                <span>Companies in the AI sector</span>
-                <button class="criteria-remove">&times;</button>
-              </div>
-              <div class="criteria-item">
-                <span class="criteria-bar criteria-bar-green"></span>
-                <span>Companies which raised recently</span>
-                <button class="criteria-remove">&times;</button>
-              </div>
-              <button class="criteria-add-btn">+ Criteria</button>
-            </div>
-          </div>
-
-          <button class="btn btn-outline update-btn">Update</button>
-        </div>
-      </div>
-
-      <div class="edit-panel-footer">
-        <div class="results-count">
-          <strong>2,365</strong> results match your criteria
-        </div>
-        <div class="results-limit">
-          <button class="limit-btn">25</button>
-          <button class="limit-btn active">50</button>
-          <button class="limit-btn">100</button>
-          <button class="limit-btn">All</button>
-          <button class="limit-btn">Custom</button>
-        </div>
-        <button class="btn btn-primary save-leads-btn">
-          Save fully matched leads (9)
-        </button>
-      </div>
-    </aside>
   </div>
 
   <!-- Toast Notification -->
