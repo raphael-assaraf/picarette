@@ -21,309 +21,465 @@
         </div>
         <button class="sidebar-toggle" id="sidebarToggle">
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-            <path d="M12 4L6 10L12 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <rect x="4" y="4" width="5" height="12" rx="1" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M12 10H16M14 8V12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
           </svg>
         </button>
       </div>
 
       <nav class="sidebar-nav">
-        <a href="#" class="nav-item">
+        <!-- Agent -->
+        <a href="#" class="nav-item active" data-page="agent">
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-            <rect x="3" y="3" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/>
-            <rect x="11" y="3" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/>
-            <rect x="3" y="11" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/>
-            <rect x="11" y="11" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M10 2C5.58 2 2 5.58 2 10s3.58 8 8 8 8-3.58 8-8-3.58-8-8-8z" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M7 10.5C7.83 11.33 8.83 12 10 12s2.17-.67 3-1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="7" cy="8" r="1" fill="currentColor"/>
+            <circle cx="13" cy="8" r="1" fill="currentColor"/>
           </svg>
-          <span>Dashboard</span>
+          <span>Agent</span>
         </a>
-        <a href="#" class="nav-item active">
+
+        <!-- FIND Section -->
+        <div class="nav-section-label">FIND</div>
+        <a href="#" class="nav-item" data-page="leads">
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-            <path d="M4 6L8 10L4 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-            <path d="M10 6L14 10L10 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-          </svg>
-          <span>Campaigns</span>
-        </a>
-        <a href="#" class="nav-item">
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-            <circle cx="8" cy="6" r="3" stroke="currentColor" stroke-width="1.5"/>
-            <circle cx="14" cy="8" r="2" stroke="currentColor" stroke-width="1.5"/>
-            <path d="M2 17C2 14 4.5 12 8 12C11.5 12 14 14 14 17" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M3 4h14M3 4v12a1 1 0 001 1h12a1 1 0 001-1V4M3 4l2-2h10l2 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M8 9h4M8 12h2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
           </svg>
           <span>Leads</span>
         </a>
-        <a href="#" class="nav-item">
+        <a href="#" class="nav-item" data-page="lists">
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-            <path d="M3 10L7 6L11 10L17 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-            <path d="M3 16H17" stroke="currentColor" stroke-width="1.5"/>
+            <rect x="3" y="3" width="14" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M7 7h6M7 10h6M7 13h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
           </svg>
-          <span>Activity Feed</span>
+          <span>Lists</span>
         </a>
-        <a href="#" class="nav-item">
+
+        <!-- ENGAGE Section -->
+        <div class="nav-section-label">ENGAGE</div>
+        <a href="#" class="nav-item" data-page="tasks">
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-            <rect x="3" y="4" width="14" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/>
-            <path d="M3 8H17" stroke="currentColor" stroke-width="1.5"/>
+            <rect x="3" y="3" width="14" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M7 10l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
-          <span>Master Inbox</span>
+          <span>Tasks</span>
+          <span class="nav-badge">6</span>
         </a>
-        <a href="#" class="nav-item">
+        <a href="#" class="nav-item" data-page="sequences">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M3 10h4l2-4 2 8 2-4h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Sequences</span>
+        </a>
+        <a href="#" class="nav-item" data-page="analytics">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M3 17V9M8 17V5M13 17V11M18 17V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <span>Analytics</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <a href="#" class="nav-item" data-page="inbox">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <rect x="2" y="4" width="16" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M2 8l8 4 8-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <span>Inbox</span>
+          <span class="nav-badge">23</span>
+        </a>
+        <a href="#" class="nav-item nav-item-expandable" data-page="agent-context">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M10 6v4l2 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <span>Agent context</span>
+          <svg class="nav-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </a>
+        <a href="#" class="nav-item nav-item-expandable" data-page="settings">
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
             <circle cx="10" cy="10" r="3" stroke="currentColor" stroke-width="1.5"/>
-            <path d="M10 3V5M10 15V17M3 10H5M15 10H17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-          </svg>
-          <span>AI Variables</span>
-        </a>
-      </nav>
-
-      <div class="sidebar-divider"></div>
-
-      <nav class="sidebar-nav sidebar-nav-secondary">
-        <a href="#" class="nav-item">
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-            <path d="M4 4L16 16M16 4L4 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-          </svg>
-          <span>Sequence Generator</span>
-          <svg class="external-icon" width="12" height="12" viewBox="0 0 12 12" fill="none">
-            <path d="M3 9L9 3M9 3H4M9 3V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-          </svg>
-        </a>
-        <a href="#" class="nav-item">
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-            <rect x="4" y="3" width="12" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/>
-            <path d="M7 7H13M7 10H13M7 13H10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-          </svg>
-          <span>Knowledge Base</span>
-          <svg class="external-icon" width="12" height="12" viewBox="0 0 12 12" fill="none">
-            <path d="M3 9L9 3M9 3H4M9 3V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-          </svg>
-        </a>
-        <a href="#" class="nav-item">
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-            <circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.5"/>
-            <path d="M10 6V10L13 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-          </svg>
-          <span>Feature Requests</span>
-          <svg class="external-icon" width="12" height="12" viewBox="0 0 12 12" fill="none">
-            <path d="M3 9L9 3M9 3H4M9 3V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-          </svg>
-        </a>
-        <a href="#" class="nav-item">
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-            <circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.5"/>
-            <circle cx="10" cy="10" r="2" fill="currentColor"/>
+            <path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.93 4.93l1.41 1.41M13.66 13.66l1.41 1.41M4.93 15.07l1.41-1.41M13.66 6.34l1.41-1.41" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
           </svg>
           <span>Settings</span>
+          <svg class="nav-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
         </a>
-      </nav>
 
-      <div class="sidebar-footer">
+        <div class="sidebar-divider"></div>
+
         <div class="user-profile">
-          <div class="user-avatar">R</div>
+          <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=shadcn" alt="User" class="user-avatar-img">
           <div class="user-info">
-            <span class="user-name">Raphael Assaraf</span>
-            <span class="user-email">raphael@surveywell.io</span>
+            <span class="user-name">shadcn</span>
+            <span class="user-email">m@example.com</span>
           </div>
+          <svg class="user-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
         </div>
       </div>
     </aside>
 
-    <!-- List Builder Screen (Chat + Preview) -->
-    <div class="list-builder-screen" id="listBuilderScreen">
-      <!-- Chat Panel -->
-      <div class="chat-panel" id="chatPanel">
-        <div class="chat-header">
-          <h3>Create List</h3>
-          <div class="chat-header-actions">
-            <button class="chat-toggle-btn" id="toggleListView" title="Toggle List Preview">
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                <rect x="2" y="3" width="7" height="14" rx="1" stroke="currentColor" stroke-width="1.5"/>
-                <rect x="11" y="3" width="7" height="14" rx="1" stroke="currentColor" stroke-width="1.5"/>
-              </svg>
-            </button>
-            <button class="chat-close-btn" id="closeChat">
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-              </svg>
-            </button>
-          </div>
-        </div>
-
-      <div class="chat-messages" id="chatMessages">
-        <div class="chat-welcome">
-          <div class="welcome-icon">
-            <img src="./assets/topo-logo.svg" alt="Topo" width="64" height="64">
-          </div>
-          <h4>Create a new lead list</h4>
-          <p>Describe the type of leads you're looking for and I'll help you build a targeted list.</p>
-          <div class="quick-prompts">
-            <button class="quick-prompt" data-prompt="Find me decision makers at SaaS companies with 50-200 employees">
-              SaaS decision makers (50-200 employees)
-            </button>
-            <button class="quick-prompt" data-prompt="Get me a list of HR directors at Fortune 500 companies">
-              HR directors at Fortune 500
-            </button>
-            <button class="quick-prompt" data-prompt="Find startup founders in fintech based in San Francisco">
-              Fintech founders in SF
-            </button>
-          </div>
-        </div>
-      </div>
-
-        <div class="chat-input-container">
-          <div class="chat-input-wrapper">
-            <textarea
-              class="chat-input"
-              id="chatInput"
-              placeholder="Describe the leads you're looking for..."
-              rows="1"
-            ></textarea>
-            <button class="chat-send-btn" id="sendMessage">
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                <path d="M3 10L17 3L10 17L9 11L3 10Z" fill="currentColor"/>
-              </svg>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- List Preview Panel -->
-      <div class="list-preview-panel" id="listPreviewPanel">
-        <div class="preview-header">
-          <h3>List Preview</h3>
-          <div class="preview-stats">
-            <span class="stat"><strong id="previewCount">0</strong> leads</span>
-          </div>
-        </div>
-        <div class="preview-actions">
-          <button class="btn btn-outline" id="saveDraftBtn">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-              <path d="M13 14H3V2H10L13 5V14Z" stroke="currentColor" stroke-width="1.5"/>
-              <path d="M10 2V5H13" stroke="currentColor" stroke-width="1.5"/>
-            </svg>
-            Save as Draft
-          </button>
-          <button class="btn btn-primary" id="addToCampaignBtn">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-              <path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-            </svg>
-            Add to Campaign
-          </button>
-        </div>
-        <div class="preview-filters">
-          <div class="filter-badge">
-            <span>Geography:</span>
-            <strong id="filterGeo">-</strong>
-          </div>
-          <div class="filter-badge">
-            <span>Industry:</span>
-            <strong id="filterIndustry">-</strong>
-          </div>
-          <div class="filter-badge">
-            <span>Company Size:</span>
-            <strong id="filterSize">-</strong>
-          </div>
-          <div class="filter-badge">
-            <span>Job Titles:</span>
-            <strong id="filterTitles">-</strong>
-          </div>
-        </div>
-        <div class="preview-table-container">
-          <table class="preview-table">
-            <thead>
-              <tr>
-                <th><input type="checkbox" id="selectAllPreview"></th>
-                <th>Name</th>
-                <th>Title</th>
-                <th>Company</th>
-              </tr>
-            </thead>
-            <tbody id="previewTableBody">
-              <!-- Preview leads will be inserted here -->
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-
-    <!-- Main Content -->
+    <!-- Main Content Area -->
     <main class="main-content">
-      <div class="content-header">
-        <div class="content-title">
-          <h1>Postcall - RingCentral users</h1>
-          <div class="title-badges">
-            <span class="badge badge-blue">
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                <path d="M2 7L5 10L12 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-              </svg>
-              Autopilot
-            </span>
-            <span class="badge badge-gray">Inactive</span>
-            <button class="edit-btn">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                <path d="M11 2L14 5L5 14H2V11L11 2Z" stroke="currentColor" stroke-width="1.5"/>
+      <!-- Agent Page -->
+      <div class="page-content page-agent active" id="pageAgent">
+        <div class="agent-welcome">
+          <div class="agent-logo">
+            <img src="./assets/topo-logo.svg" alt="Topo" width="80" height="80">
+          </div>
+          <h1>Welcome to Topo Agent</h1>
+          <p>Ask a question or choose a quick action to get started.</p>
+
+          <div class="agent-input-container">
+            <textarea class="agent-input" id="agentInput" placeholder="Ask me anything..." rows="1"></textarea>
+            <button class="agent-send-btn" id="agentSendBtn">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path d="M10 16V4M10 4l-4 4M10 4l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </button>
           </div>
+
+          <div class="quick-actions">
+            <div class="quick-action-card" data-action="new-search">
+              <div class="quick-action-icon quick-action-icon-blue">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+                  <path d="M16 16l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <h3>New search</h3>
+              <p>Look for people or companies and compile a list to focus on.</p>
+            </div>
+            <div class="quick-action-card" data-action="monitor-signal">
+              <div class="quick-action-icon quick-action-icon-teal">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path d="M4 12a8 8 0 018-8M4 12a8 8 0 008 8M4 12H2m10-10v2m0 16v2m10-10h-2M8 12a4 4 0 014-4M8 12a4 4 0 004 4M8 12H6m6-6v2m0 8v2m6-6h-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <h3>Monitor a signal</h3>
+              <p>Monitor specific events involving a select group of people or companies.</p>
+            </div>
+            <div class="quick-action-card" data-action="suggest-idea">
+              <div class="quick-action-icon quick-action-icon-orange">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  <circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="2"/>
+                </svg>
+              </div>
+              <h3>Suggest an idea</h3>
+              <p>Let Topo analyzes your context to recommend relevant new searches.</p>
+            </div>
+            <div class="quick-action-card" data-action="generate-sequence">
+              <div class="quick-action-icon quick-action-icon-green">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path d="M4 12a8 8 0 018-8M4 12a8 8 0 008 8M4 12H2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M12 4v2M12 18v2M20 12h2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <h3>Generate a sequence</h3>
+              <p>Enroll contacts or companies in a series of automated actions.</p>
+            </div>
+          </div>
         </div>
-        <p class="content-subtitle">View and manage your Legacy campaign.</p>
       </div>
 
-      <div class="content-tabs">
-        <div class="tabs-left">
-          <button class="tab">Overview</button>
-          <button class="tab active">Leads</button>
-          <button class="tab">Settings</button>
+      <!-- Lists Page -->
+      <div class="page-content page-lists" id="pageLists">
+        <div class="page-header">
+          <a href="#" class="back-link" data-back="lists-index">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M10 12L6 8l4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            Back to Lists
+          </a>
         </div>
-        <div class="tabs-right">
+
+        <div class="list-header">
+          <h1 class="list-title" id="listTitle">Companies (&lt;40 employees) based in Paris, AI, recently funded.</h1>
+          <div class="list-meta">
+            <span class="meta-item">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <rect x="2" y="3" width="10" height="8" rx="1" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M2 5h10" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M5 2v2M9 2v2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+              </svg>
+              Created: 18/01/2025
+            </span>
+            <span class="meta-item">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <circle cx="7" cy="5" r="3" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M2 13c0-2.5 2.5-4 5-4s5 1.5 5 4" stroke="currentColor" stroke-width="1.2"/>
+              </svg>
+              Created by: Robin Phillibert
+            </span>
+            <span class="meta-item">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.2"/>
+                <circle cx="7" cy="7" r="2" fill="currentColor"/>
+              </svg>
+              22 leads
+            </span>
+            <span class="meta-item">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <rect x="2" y="3" width="10" height="8" rx="1" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M2 5h10" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M5 2v2M9 2v2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+              </svg>
+              Last update: 19/01/2025
+            </span>
+          </div>
+        </div>
+
+        <div class="list-actions-bar">
           <div class="search-box">
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
               <circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.5"/>
-              <path d="M11 11L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M11 11l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
             </svg>
-            <input type="text" placeholder="Search" class="search-input">
+            <input type="text" placeholder="Search any field..." class="search-input" id="listSearchInput">
           </div>
-          <button class="filter-btn">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-              <path d="M2 4H14M4 8H12M6 12H10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-            </svg>
-            Filters
-          </button>
+          <div class="list-actions-right">
+            <label class="toggle-switch">
+              <input type="checkbox" id="monitorToggle" checked>
+              <span class="toggle-slider"></span>
+              <span class="toggle-label">Monitor new leads</span>
+            </label>
+            <button class="btn btn-outline">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <rect x="2" y="3" width="12" height="10" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M2 5h12" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M5 2v2M11 2v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              Dates
+            </button>
+            <button class="btn btn-outline" id="editListBtn">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M11 2l3 3-8 8H3v-3l8-8z" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+              Edit list
+            </button>
+            <button class="btn btn-primary">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M8 3v10M3 8l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Export
+            </button>
+          </div>
+        </div>
+
+        <div class="leads-table-container">
+          <table class="leads-table">
+            <thead>
+              <tr>
+                <th class="th-checkbox"><input type="checkbox" id="selectAllLeads"></th>
+                <th>Name</th>
+                <th>Job title</th>
+                <th>Company</th>
+                <th>Company</th>
+                <th>Industry</th>
+                <th>Size</th>
+                <th>Location</th>
+              </tr>
+            </thead>
+            <tbody id="leadsTableBody">
+              <!-- Leads will be inserted here -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-footer">
+          <div class="results-per-page">
+            <span>Results per page</span>
+            <select id="resultsPerPage">
+              <option value="25">25</option>
+              <option value="50" selected>50</option>
+              <option value="100">100</option>
+            </select>
+          </div>
+          <div class="pagination">
+            <button class="pagination-btn" disabled>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M10 12L6 8l4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              Previous
+            </button>
+            <div class="pagination-pages">
+              <button class="pagination-page active">1</button>
+              <button class="pagination-page">2</button>
+              <button class="pagination-page">3</button>
+              <span class="pagination-ellipsis">...</span>
+            </div>
+            <button class="pagination-btn">
+              Next
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </div>
         </div>
       </div>
 
-      <div class="filter-tabs">
-        <button class="filter-tab">Found (0)</button>
-        <button class="filter-tab">Approved (2)</button>
-        <button class="filter-tab">Contacted (360)</button>
-        <button class="filter-tab active">All</button>
+      <!-- Leads Page (placeholder) -->
+      <div class="page-content page-leads" id="pageLeads">
+        <div class="page-placeholder">
+          <h2>Leads</h2>
+          <p>Browse and manage individual leads here.</p>
+        </div>
       </div>
-
-      <div class="leads-table-container">
-        <table class="leads-table">
-          <thead>
-            <tr>
-              <th>Name</th>
-              <th>Job Title</th>
-              <th>Company</th>
-              <th>Last contacted</th>
-              <th>Status</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
-          <tbody id="leadsTableBody">
-            <!-- Leads will be inserted here -->
-          </tbody>
-        </table>
-      </div>
-
-      <!-- Create List Button (FAB) -->
-      <button class="create-list-fab" id="createListBtn">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-          <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
-          <path d="M12 8V16M8 12H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-        </svg>
-        <span>Create List with AI</span>
-      </button>
     </main>
+
+    <!-- List Edit Panel (Right Sidebar) -->
+    <aside class="edit-panel" id="editPanel">
+      <div class="edit-panel-header">
+        <h3 id="editPanelTitle">Companies (&lt;40 employees) based in Paris, AI, recently funded.</h3>
+        <button class="edit-panel-close" id="closeEditPanel">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="edit-panel-content">
+        <div class="criteria-table-wrapper">
+          <table class="criteria-table">
+            <thead>
+              <tr>
+                <th class="th-checkbox"><input type="checkbox" id="selectAllCriteria"></th>
+                <th>Name</th>
+                <th>Job title</th>
+                <th>Company</th>
+                <th class="th-criteria"><span class="criteria-header criteria-red">Sales leader</span></th>
+                <th class="th-criteria"><span class="criteria-header criteria-orange">AI Sector</span></th>
+                <th class="th-criteria"><span class="criteria-header criteria-yellow">Based in Paris</span></th>
+                <th class="th-criteria"><span class="criteria-header criteria-green">Promoted rec...</span></th>
+              </tr>
+            </thead>
+            <tbody id="criteriaTableBody">
+              <!-- Criteria rows will be inserted here -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="edit-sidebar">
+          <div class="edit-prompt">
+            <p>I want to create a list of small companies in Paris, in the AI sector, with less than 40 employees, which raised recently.</p>
+          </div>
+
+          <div class="edit-toggle-row">
+            <span>Target audience</span>
+            <label class="toggle-switch small">
+              <input type="checkbox" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="filter-section">
+            <button class="filter-section-header" data-section="geography">
+              <span>Geography</span>
+              <svg class="filter-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </button>
+            <div class="filter-section-content open">
+              <div class="filter-tags">
+                <span class="filter-tag">Asia-Pacific (APAC) <button class="tag-remove">&times;</button></span>
+                <span class="filter-tag">United States <button class="tag-remove">&times;</button></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="filter-section">
+            <button class="filter-section-header" data-section="job-titles">
+              <span>Job titles</span>
+              <svg class="filter-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M4 10l4-4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </button>
+            <div class="filter-section-content open">
+              <div class="filter-tags">
+                <span class="filter-tag">VP/Director - Sales <button class="tag-remove">&times;</button></span>
+                <span class="filter-tag">VP/Director - Marketing <button class="tag-remove">&times;</button></span>
+                <span class="filter-tag">Manager - Sales Development/Business Development <button class="tag-remove">&times;</button></span>
+                <button class="filter-add-btn">Add +</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="filter-section">
+            <button class="filter-section-header collapsed" data-section="company-size">
+              <span>Company size</span>
+              <svg class="filter-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M4 10l4-4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </button>
+            <div class="filter-section-content">
+            </div>
+          </div>
+
+          <div class="filter-section">
+            <button class="filter-section-header collapsed" data-section="industry">
+              <span>Industry</span>
+              <svg class="filter-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M4 10l4-4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </button>
+            <div class="filter-section-content">
+            </div>
+          </div>
+
+          <div class="criteria-section">
+            <div class="criteria-section-header">Criteria</div>
+            <div class="criteria-list">
+              <div class="criteria-item">
+                <span class="criteria-bar criteria-bar-red"></span>
+                <span>Companies based in Paris (France)</span>
+                <button class="criteria-remove">&times;</button>
+              </div>
+              <div class="criteria-item">
+                <span class="criteria-bar criteria-bar-orange"></span>
+                <span>Companies under 40 employees</span>
+                <button class="criteria-remove">&times;</button>
+              </div>
+              <div class="criteria-item">
+                <span class="criteria-bar criteria-bar-yellow"></span>
+                <span>Companies in the AI sector</span>
+                <button class="criteria-remove">&times;</button>
+              </div>
+              <div class="criteria-item">
+                <span class="criteria-bar criteria-bar-green"></span>
+                <span>Companies which raised recently</span>
+                <button class="criteria-remove">&times;</button>
+              </div>
+              <button class="criteria-add-btn">+ Criteria</button>
+            </div>
+          </div>
+
+          <button class="btn btn-outline update-btn">Update</button>
+        </div>
+      </div>
+
+      <div class="edit-panel-footer">
+        <div class="results-count">
+          <strong>2,365</strong> results match your criteria
+        </div>
+        <div class="results-limit">
+          <button class="limit-btn">25</button>
+          <button class="limit-btn active">50</button>
+          <button class="limit-btn">100</button>
+          <button class="limit-btn">All</button>
+          <button class="limit-btn">Custom</button>
+        </div>
+        <button class="btn btn-primary save-leads-btn">
+          Save fully matched leads (9)
+        </button>
+      </div>
+    </aside>
   </div>
 
   <!-- Toast Notification -->
